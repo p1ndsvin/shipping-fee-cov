@@ -17,3 +17,12 @@ def test_international_heavy_express():
 def test_invalid_weight():
     with pytest.raises(ValueError):
         shipping_cost(0, "domestic", False, False)
+
+
+def test_invalid_destination():
+    with pytest.raises(ValueError):
+        shipping_cost(6, "italy", False, False)
+
+
+def test_fragile_weight():
+    assert shipping_cost(10, "domestic", False, True) == 17
